@@ -6,6 +6,18 @@
 #   label  optional display text that replaces the formatted date (e.g. "Fall 2026")
 #   text   Markdown is allowed (links, emphasis)
 
+- date: "2026-12-04"
+  text: >-
+    I joined [Polytechnique Montréal](https://www.polymtl.ca/en) as Scientific Coordinator for the strategic research theme on disinformation at [IMC²](https://i-mc2.ca/en/the-institute/about-us/) and the newly launched [Research Chair on the Sociotechnical Study of Disinformation](https://www.polymtl.ca/salle-de-presse/communiques/une-nouvelle-chaire-philanthropique-pour-mieux-comprendre-detecter-et-contrer-les-menaces).
+
+- date: "2026-12-03"
+  text: >-
+    Our paper *Veracity: Evaluating AI Fact-Checking in Practice* has been accepted at [IAAI 2027](https://aaai.org/conference/aaai/aaai-27/iaai-27-call/), co-located with [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/)!
+
+- date: "2026-12-02"
+  text: >-
+    Congratulations to my mentee Tong Wu on the acceptance of our work *EvidencePrune: Claim-Guided Selection of Web Evidence for Fact-Checking* at the [AAAI 2027 Student Abstract and Poster Program](https://aaai.org/conference/aaai/aaai-27/student-abstract-and-poster-program-call-for-proposals/)!
+
 - date: "2026-11-26"
   text: >-
     I'm pleased to have joined [Obvia](https://www.obvia.ca/) as an Associate Research Member, expanding my engagement in research on the societal impacts of AI and digital technologies.

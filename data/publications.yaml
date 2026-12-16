@@ -13,6 +13,25 @@
 #   links     optional extra links, e.g. {label: Slides, url: /AiOfAi.pdf}
 #   note      optional short note shown after the venue, e.g. "demo track"
 
+- title: "Veracity: Evaluating AI Fact-Checking in Practice"
+  authors: [Dorsaf Sallami, Islam Eldifrawi, Roxanne Corriveau, Jean-François Godbout, Reihaneh Rabbany]
+  venue: "39th Annual Conference on Innovative Applications of Artificial Intelligence (IAAI), co-located with AAAI"
+  year: 2027
+  type: conference
+  note: accepted
+- title: "EvidencePrune: Claim-Guided Selection of Web Evidence for Fact-Checking"
+  authors: [Tong Wu, Dorsaf Sallami]
+  venue: "41st AAAI Conference on Artificial Intelligence (AAAI), Student Abstract and Poster Program"
+  year: 2027
+  type: conference
+  note: accepted
+
+- title: "Ambiguity-Aware Evaluation for Automated Fact-Checking"
+  authors: [Sukanya Krishna, Dorsaf Sallami, Jean-François Godbout, Reihaneh Rabbany, Maimuna S. Majumder, Finale Doshi-Velez]
+  venue: "Women in Machine Learning Workshop (WiML), Conference on Neural Information Processing Systems (NeurIPS)"
+  year: 2026
+  type: workshop
+
 - title: "Aletheia: Detect, Discuss, and Stay Informed on Fake News"
   authors: [Dorsaf Sallami, Esma Aïmeur]
   venue: "Proceedings of the 34th International Joint Conference on Artificial Intelligence (IJCAI-25), pp. 11109–11113"
