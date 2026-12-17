@@ -1,13 +1,13 @@
 {{ define "main" }}
 <section class="intro">
+  <figure class="portrait">
+    <img src="{{ site.Params.portrait | relURL }}" alt="Portrait of {{ site.Params.author }}" width="783" height="839">
+  </figure>
   <h1>{{ .Params.name | default site.Title }}</h1>
   {{- with .Params.role }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
   {{- range .Params.affiliation }}
   <p class="affiliation">{{ . | markdownify }}</p>
   {{- end }}
-  <figure class="portrait">
-    <img src="{{ site.Params.portrait | relURL }}" alt="Portrait of {{ site.Params.author }}" width="783" height="839">
-  </figure>
   {{ .Content }}
   <ul class="contact-links">
     {{- with site.Params.email }}<li><a href="mailto:{{ . }}">{{ partial "icon.html" "mail" }}Email</a></li>{{ end }}
@@ -19,14 +19,27 @@
 </section>
 
 {{- $news := sort site.Data.news "date" "desc" }}
-{{- $count := site.Params.homeNewsCount | default 6 }}
+{{- $count := site.Params.homeNewsCount | default 5 }}
 {{- with $news }}
 <section class="news" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
-  {{ partial "news-list.html" (first $count .) }}
+  {{ partial "news-list.html" . }}
   {{- if gt (len .) $count }}
+  <button type="button" class="news-toggle" aria-expanded="false">Show more</button>
   <p class="more"><a href="{{ "/news/" | relURL }}">All news &rarr;</a></p>
   {{- end }}
 </section>
+<script>
+(function () {
+  var section = document.querySelector(".news");
+  var button = document.querySelector(".news-toggle");
+  if (!section || !button) return;
+  button.addEventListener("click", function () {
+    var open = section.classList.toggle("is-expanded");
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.textContent = open ? "Show less" : "Show more";
+  });
+})();
+</script>
 {{- end }}
 {{ end }}

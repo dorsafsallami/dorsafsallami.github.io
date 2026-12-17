@@ -43,8 +43,8 @@ params:
   scholar: https://scholar.google.com/citations?user=wUa3IWgAAAAJ
   github: https://github.com/dorsafsallami
   linkedin: https://www.linkedin.com/in/dorsaf-sallemi/
-  # Number of news items shown on the homepage (the rest are on /news/).
-  homeNewsCount: 6
+  # Number of news items shown on the homepage before "Show more".
+  homeNewsCount: 5
 
 markup:
   goldmark:
