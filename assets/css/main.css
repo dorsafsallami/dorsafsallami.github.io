@@ -290,6 +290,10 @@ body.home main {
   clear: both;
 }
 
+.bio-back {
+  margin-top: 1.15rem;
+}
+
 .section-nav {
   display: flex;
   flex-wrap: wrap;
@@ -307,23 +311,8 @@ body.home main {
   color: var(--link);
 }
 
-.bio-header .lede {
-  color: var(--text);
-  font-size: 1.1rem;
-  margin: 0.15rem 0 0.1rem;
-}
-
-.bio-header .affiliation {
-  color: var(--muted);
-  margin: 0 0 0.1rem;
-}
-
-.bio-header .affiliation:last-child {
-  margin-bottom: 0.85rem;
-}
-
 .bio-page {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .bio {
@@ -338,30 +327,40 @@ body.home main {
   margin-bottom: 0;
 }
 
-/* Introduction (homepage) -------------------------------------------- */
+/* Profile introduction (homepage and biography) ---------------------- */
 
-.intro {
-  overflow: hidden;
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: start;
+  margin: 0 0 1.1rem;
 }
 
+.profile-text .lede,
 .intro .lede {
   font-size: 1.1rem;
   margin: 0 0 0.1rem;
 }
 
+.profile-text .affiliation,
 .intro .affiliation {
   color: var(--muted);
   margin: 0 0 0.1rem;
 }
 
-.intro .affiliation:not(:has(+ .affiliation)) {
-  margin-bottom: 1.1rem;
+.profile-text .affiliation:last-child {
+  margin-bottom: 0;
 }
 
 .portrait {
-  float: right;
-  width: 220px;
-  margin: 0 0 0.5rem 1.35rem;
+  float: none;
+  width: 168px;
+  margin: 0;
+}
+
+.intro-bio {
+  clear: both;
 }
 
 .portrait img {
@@ -637,66 +636,24 @@ body.home main {
     padding-right: 1rem;
   }
 
-  .intro {
+  .profile {
     display: flex;
     flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
   }
 
-  .intro h1 {
-    order: 1;
-  }
-
-  .intro .lede {
-    order: 2;
-  }
-
-  .intro .affiliation {
-    order: 3;
-  }
-
-  .intro .portrait {
-    order: 4;
-  }
-
-  .intro > p {
-    order: 5;
-  }
-
-  .intro .bio-link {
-    order: 5;
-  }
-
-  .intro .contact-links {
-    order: 6;
+  .profile .portrait {
+    order: -1;
+    align-self: center;
+    width: 10rem;
+    margin: 0;
   }
 
   .portrait {
     float: none;
     width: 10rem;
-    margin: 0 0 0.65rem;
-  }
-
-  .intro .portrait {
-    margin-bottom: 1rem;
-  }
-
-  .bio-page {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .bio-page .bio-header {
-    order: 1;
-  }
-
-  .bio-page .portrait {
-    order: 2;
-    align-self: center;
-    margin: 0.35rem auto 0.85rem;
-  }
-
-  .bio-page .bio {
-    order: 3;
+    margin: 0;
   }
 
   .news-list li {

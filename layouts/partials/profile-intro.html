@@ -1,0 +1,13 @@
+{{- $home := site.Home }}
+<div class="profile">
+  <div class="profile-text">
+    <h1>{{ $home.Params.name | default site.Title }}</h1>
+    {{- with $home.Params.role }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    {{- range $home.Params.affiliation }}
+    <p class="affiliation">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+  <figure class="portrait">
+    <img src="{{ site.Params.portrait | relURL }}" alt="Portrait of {{ site.Params.author }}" width="783" height="839">
+  </figure>
+</div>
