@@ -1,0 +1,17 @@
+{{- $path := .Params.redirect_path | default "/" }}
+{{- $hash := .Params.redirect_hash }}
+{{- $url := $path | relURL }}
+{{- if $hash }}{{ $url = printf "%s#%s" $url $hash }}{{ end }}
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }} · {{ site.Title }}</title>
+  <link rel="canonical" href="{{ $path | absURL }}{{ with $hash }}#{{ . }}{{ end }}">
+  <meta http-equiv="refresh" content="0; url={{ $url }}">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p>This page has moved to <a href="{{ $url }}">{{ .Params.redirect_label | default $path }}</a>.</p>
+</body>
+</html>

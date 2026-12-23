@@ -6,5 +6,5 @@
 <div class="content">
   {{ .Content }}
 </div>
-{{ partial "news-list.html" (sort site.Data.news "date" "desc") }}
+{{ partial "news-list.html" (dict "items" (sort site.Data.news "date" "desc") "compact" false) }}
 {{ end }}

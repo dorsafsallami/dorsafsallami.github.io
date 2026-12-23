@@ -1,9 +1,18 @@
-{{- /* Renders a list of news items from data/news.yaml (already sorted). */ -}}
-<ul class="news-list">
-  {{- range . }}
+{{- /* Renders news from data/news.yaml (already sorted).
+     Pass a slice for the archive, or a dict with items and compact=true for the homepage. */ -}}
+{{- $items := . }}
+{{- $compact := false }}
+{{- if isset . "items" }}
+  {{- $items = .items }}
+  {{- $compact = .compact | default false }}
+{{- end }}
+<ul class="news-list{{ if $compact }} news-list-compact{{ end }}">
+  {{- range $items }}
+  {{- $text := .text }}
+  {{- if and $compact .short }}{{ $text = .short }}{{ end }}
   <li>
-    <span class="news-date">{{ .label | default (time.Format "January 2006" .date) }}</span>
-    <div class="news-text">{{ .text | markdownify }}</div>
+    <span class="news-date">{{ .label | default (time.Format (cond $compact "Jan 2006" "January 2006") .date) }}</span>
+    <div class="news-text">{{ $text | markdownify }}</div>
   </li>
   {{- end }}
 </ul>

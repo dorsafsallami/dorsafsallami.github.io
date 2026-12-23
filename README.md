@@ -9,13 +9,13 @@ templates in `layouts/` and the stylesheet in `assets/css/main.css`; no external
 
 | What | Where |
 | --- | --- |
-| About text, role line, Veracity box | `content/_index.md` |
-| News | `data/news.yaml` (newest shown on the homepage, all on `/news/`) |
+| Homepage bio, role line, affiliations | `content/_index.md` |
+| Full biography | `content/bio.md` |
+| News | `data/news.yaml` (`short` on the homepage, full `text` on `/news/`) |
 | Publications | `data/publications.yaml` |
-| Talks | `data/talks.yaml` |
-| Media | `data/media.yaml` |
-| Teaching | `content/teaching/_index.md` |
-| Mentorship | `content/mentorship/_index.md` |
+| Talks | `data/talks.yaml` (Talks & Media page) |
+| Media | `data/media.yaml` (Talks & Media page) |
+| Teaching & Mentorship | `content/teaching/_index.md` |
 | Service | `content/services/_index.md` |
 | Navigation, contact links, email | `config.yml` |
 | CV, portrait, slides, posters | `static/` (use lowercase file names) |

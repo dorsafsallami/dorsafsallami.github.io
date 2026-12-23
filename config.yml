@@ -14,24 +14,18 @@ menu:
     - name: Publications
       url: /papers/
       weight: 2
-    - name: Talks
+    - name: Talks & Media
       url: /talks/
       weight: 3
-    - name: Media
-      url: /media/
-      weight: 4
-    - name: Teaching
+    - name: Teaching & Mentorship
       url: /teaching/
-      weight: 5
-    - name: Mentorship
-      url: /mentorship/
-      weight: 6
+      weight: 4
     - name: Service
       url: /services/
-      weight: 7
+      weight: 5
     - name: CV
       url: /dorsaf-sallami-cv.pdf
-      weight: 8
+      weight: 6
 
 params:
   author: Dorsaf Sallami
@@ -43,8 +37,8 @@ params:
   scholar: https://scholar.google.com/citations?user=wUa3IWgAAAAJ
   github: https://github.com/dorsafsallami
   linkedin: https://www.linkedin.com/in/dorsaf-sallemi/
-  # Number of news items shown on the homepage before "Show more".
-  homeNewsCount: 5
+  # Number of news items shown on the homepage. The full archive is on /news/.
+  homeNewsCount: 6
 
 markup:
   goldmark:

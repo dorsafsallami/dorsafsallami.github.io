@@ -9,6 +9,7 @@
   <p class="affiliation">{{ . | markdownify }}</p>
   {{- end }}
   {{ .Content }}
+  <p class="more bio-link"><a href="{{ "/bio/" | relURL }}">Read full bio &rarr;</a></p>
   <ul class="contact-links">
     {{- with site.Params.email }}<li><a href="mailto:{{ . }}">{{ partial "icon.html" "mail" }}Email</a></li>{{ end }}
     {{- with site.Params.scholar }}<li><a href="{{ . }}">{{ partial "icon.html" "scholar" }}Google Scholar</a></li>{{ end }}
@@ -19,27 +20,14 @@
 </section>
 
 {{- $news := sort site.Data.news "date" "desc" }}
-{{- $count := site.Params.homeNewsCount | default 5 }}
+{{- $count := site.Params.homeNewsCount | default 6 }}
 {{- with $news }}
 <section class="news" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
-  {{ partial "news-list.html" . }}
+  {{ partial "news-list.html" (dict "items" (first $count .) "compact" true) }}
   {{- if gt (len .) $count }}
-  <button type="button" class="news-toggle" aria-expanded="false">Show more</button>
   <p class="more"><a href="{{ "/news/" | relURL }}">All news &rarr;</a></p>
   {{- end }}
 </section>
-<script>
-(function () {
-  var section = document.querySelector(".news");
-  var button = document.querySelector(".news-toggle");
-  if (!section || !button) return;
-  button.addEventListener("click", function () {
-    var open = section.classList.toggle("is-expanded");
-    button.setAttribute("aria-expanded", open ? "true" : "false");
-    button.textContent = open ? "Show less" : "Show more";
-  });
-})();
-</script>
 {{- end }}
 {{ end }}
