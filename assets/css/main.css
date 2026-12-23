@@ -16,7 +16,7 @@ html[data-theme="light"] {
   --tint: #f5f7f9;
   --accent: #1b5fa6;
   --bg: #ffffff;
-  --max-width: 1200px;
+  --max-width: 46rem;
   color-scheme: light;
 }
 
@@ -66,8 +66,8 @@ body {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 a {
@@ -166,26 +166,12 @@ hr {
 }
 
 .nav {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+  align-items: center;
+  justify-content: center;
   padding-top: 0.65rem;
   padding-bottom: 0.65rem;
-}
-
-.brand {
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.brand:hover,
-.brand:focus {
-  color: var(--link);
-  text-decoration: none;
 }
 
 .nav-links {
@@ -226,6 +212,20 @@ hr {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
+}
+
+.nav .nav-end {
+  display: contents;
+}
+
+.nav .nav-links {
+  grid-column: 2;
+  justify-content: center;
+}
+
+.nav .theme-toggle {
+  grid-column: 3;
+  justify-self: end;
 }
 
 .theme-toggle {
@@ -286,7 +286,7 @@ body.home main {
 }
 
 .bio-link {
-  margin: 0.15rem 0 0;
+  margin: 0.15rem 0 0.95rem;
   clear: both;
 }
 
@@ -322,8 +322,12 @@ body.home main {
   margin-bottom: 0.85rem;
 }
 
+.bio-page {
+  overflow: hidden;
+}
+
 .bio {
-  max-width: 42rem;
+  max-width: none;
 }
 
 .bio p {
@@ -351,7 +355,7 @@ body.home main {
 }
 
 .intro .affiliation:not(:has(+ .affiliation)) {
-  margin-bottom: 0.5rem;
+  margin-bottom: 1.1rem;
 }
 
 .portrait {
@@ -368,7 +372,7 @@ body.home main {
 
 .contact-links {
   list-style: none;
-  margin: 0.4rem 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -605,14 +609,22 @@ body.home main {
   }
 
   .nav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
   }
 
-  .nav-end {
+  .nav .nav-end {
+    display: flex;
     width: 100%;
     justify-content: space-between;
+  }
+
+  .nav .nav-links {
+    justify-content: flex-start;
   }
 
   .nav-links {
@@ -662,6 +674,29 @@ body.home main {
     float: none;
     width: 10rem;
     margin: 0 0 0.65rem;
+  }
+
+  .intro .portrait {
+    margin-bottom: 1rem;
+  }
+
+  .bio-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bio-page .bio-header {
+    order: 1;
+  }
+
+  .bio-page .portrait {
+    order: 2;
+    align-self: center;
+    margin: 0.35rem auto 0.85rem;
+  }
+
+  .bio-page .bio {
+    order: 3;
   }
 
   .news-list li {

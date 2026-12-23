@@ -1,13 +1,18 @@
 {{ define "main" }}
 {{- $home := site.Home }}
-<header class="page-title bio-header">
-  <h1>{{ .Title }}</h1>
-  {{- with $home.Params.role }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
-  {{- range $home.Params.affiliation }}
-  <p class="affiliation">{{ . | markdownify }}</p>
-  {{- end }}
-</header>
-<div class="content bio">
-  {{ .Content }}
-</div>
+<article class="bio-page">
+  <figure class="portrait">
+    <img src="{{ site.Params.portrait | relURL }}" alt="Portrait of {{ site.Params.author }}" width="783" height="839">
+  </figure>
+  <header class="page-title bio-header">
+    <h1>{{ .Title }}</h1>
+    {{- with $home.Params.role }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    {{- range $home.Params.affiliation }}
+    <p class="affiliation">{{ . | markdownify }}</p>
+    {{- end }}
+  </header>
+  <div class="content bio">
+    {{ .Content }}
+  </div>
+</article>
 {{ end }}

@@ -1,5 +1,5 @@
 ---
-title: "Talks & Media"
+title: "Talks"
 aliases:
   - /research/
 ---

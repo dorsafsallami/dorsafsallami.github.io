@@ -3,10 +3,6 @@
   <h1>{{ .Title }}</h1>
   {{- with .Params.subtitle }}<p>{{ . | markdownify }}</p>{{ end }}
 </header>
-<nav class="section-nav" aria-label="Page sections">
-  <a href="#talks">Talks</a>
-  <a href="#media">Media</a>
-</nav>
 <div class="content">
   {{ .Content }}
 </div>
@@ -15,18 +11,13 @@
 {{- $invited := where site.Data.talks "category" "invited" }}
 {{- $conference := where site.Data.talks "category" "conference" }}
 
-<h2 id="talks">Talks</h2>
-
 {{- with $invited }}
-<h3 id="invited">Invited talks</h3>
+<h2 id="invited">Invited talks</h2>
 {{ partial "talk-list.html" . }}
 {{- end }}
 
 {{- with $conference }}
-<h3 id="conference">Conference presentations &amp; posters</h3>
+<h2 id="conference">Conference presentations &amp; posters</h2>
 {{ partial "talk-list.html" . }}
 {{- end }}
-
-<h2 id="media">Media</h2>
-{{ partial "media-list.html" site.Data.media }}
 {{ end }}
